@@ -3,11 +3,11 @@
 f = require("functions")
 
 spouts = {peripheral.find("create:spout")}
-tanks = {peripheral.find("advancedFluidTank")}
+tanks = {peripheral.find("createpropulsion:platinum_fluid_tank_block_entity")}
 cauldrons = {peripheral.find("irons_spellbooks:alchemist_cauldron")}
 basin = peripheral.find("create:basin")
 storage = peripheral.find("sophisticatedstorage:controller")
-input = peripheral.find("chest")
+input = peripheral.find("minecraft:chest")
 
 uspouts = {}
 utanks = {}
@@ -80,13 +80,13 @@ function mIAL(setNum)
         if setNum < 5 then nfh = ucauldrons[setNum] end 
     end
 
-    peripheral.call(flhl, pushFluid(utanks[setNum],9999,inkList[setNum]))
-    peripheral.call(utanks[setNum],pushFluid(uspouts[setNum],9999,inkList[setNum]))
+    peripheral.call(flhl, "pushFluid" ,utanks[setNum],9999,inkList[setNum])
+    peripheral.call(utanks[setNum], "pushFluid",uspouts[setNum],9999,inkList[setNum])
 
     for slot=1,storage.size() do
         if setNum == 1 then
             local det = storage.getItemDetail(slot)
-            if det and det.name == basinList[1] or det.name == basinList[2] then 
+            if det and det.name == basinList[1] or det and det.name == basinList[2] then 
                 storage.pushItems(peripheral.getName(basin),slot,64)
             end
         else
@@ -119,7 +119,7 @@ end
 
 
 parallel.waitForAll(
-    function() while true do CIIS() IFC() sleep(0.1) end,
+    function() while true do CIIS() IFC() sleep(0.1) end end,
     function() while true do
         for i=1,5 do mIAL(i) end
         sleep(0.1)
