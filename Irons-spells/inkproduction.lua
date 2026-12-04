@@ -24,7 +24,7 @@ table.sort(ucauldrons,f.numsort)
 req = {}
 
 itemList = {    
-    "minecraft:ink_sack",
+    "minecraft:ink_sac",
     "irons_spellbooks:arcane_essence",
     "minecraft:copper_ingot",
     "minecraft:iron_ingot",
