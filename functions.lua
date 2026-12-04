@@ -1,6 +1,6 @@
 -------------------------
 ------functions.lua------
--- an libary built by Silver (Silberstern012)
+-- an libary built by not__Silver (Silberstern012)
 -- contains many useful functions,
 -- drawing methods, custom characters
 -- and more
@@ -930,6 +930,19 @@ local function isInArea(px, py, pz, x1, y1, z1, x2, y2, z2)
        and pz >= minZ and pz <= maxZ
 end
 
+local function numericSort(a,b)
+  local nameA = type(a) == "string" and a or tostring(a or "")
+  local nameB = type(b) == "string" and b or tostring(b or "")
+  local nA = tonumber(nameA:match("_(%d+)$")) or 0
+  local nB = tonumber(nameB:match("_(%d+)$")) or 0
+  return nA < nB
+end
+
+
+
+
+
+
 return { 
     round = round, 
     pixel = pixel, 
@@ -944,6 +957,8 @@ return {
     --getMap = getMap,
     requestImage = requestImage,
     numberSpacing = numberSpacing,
-    isInArea = isInArea
+    isInArea = isInArea,
+
+    numSort = numericSort
 
 }
