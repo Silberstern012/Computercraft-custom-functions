@@ -33,7 +33,7 @@ itemList = {
 }
 
 basinList = {    
-    "minecraft:ink_sack",
+    "minecraft:ink_sac",
     "irons_spellbooks:arcane_essence"
 }
 cauldronList = {
