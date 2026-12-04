@@ -91,7 +91,7 @@ function mIAL(setNum)
             end
         else
             local det = storage.getItemDetail(slot)
-            if det and det.name == cauldronList[setNum] then storage.pushItems()
+            if det and det.name == cauldronList[setNum] then
                 storage.pushItems(ucauldrons[setNum-1],slot,64)
             end
         end
