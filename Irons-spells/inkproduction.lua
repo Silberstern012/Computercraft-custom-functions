@@ -110,7 +110,7 @@ end
 function fromTank(id)
     if id>4 then holder = utanks[id] else holder = ucauldrons[id] end
     peripheral.call(utanks[id], "pushFluid" ,holder,9999,inkList[id])
-    peripheral.call(utanks[id], "pushFluid" ,uspout[id],9999,inkList[id])
+    peripheral.call(utanks[id], "pushFluid" ,uspouts[id],9999,inkList[id])
 end
 
 parallel.waitForAll(
