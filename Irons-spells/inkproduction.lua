@@ -73,16 +73,6 @@ end
 
 
 function mIAL(setNum)
-    if setNum == 1 then 
-        flhl = peripheral.getName(basin)
-    else 
-        flhl = ucauldrons[setNum-1]
-        if setNum < 5 then nfh = ucauldrons[setNum] end 
-    end
-
-    peripheral.call(flhl, "pushFluid" ,utanks[setNum],9999,inkList[setNum])
-    peripheral.call(utanks[setNum], "pushFluid",uspouts[setNum],9999,inkList[setNum])
-
     for slot=1,storage.size() do
         if setNum == 1 then
             local det = storage.getItemDetail(slot)
@@ -95,12 +85,6 @@ function mIAL(setNum)
                 storage.pushItems(ucauldrons[setNum-1],slot,64)
             end
         end
-    end
-
-    if setNum == 1 then
-        peripheral.call(flhl, "pushFluid", ucauldrons[setNum], 9999, inkList[setNum])
-    else
-        peripheral.call(flhl, "pushFluid", nfh, 9999, inkList[setNum])
     end
 end
 
@@ -118,10 +102,22 @@ function IFC()
 end
 
 
+function fromCauldron(id)
+    if id<2 then holder = peripheral.getName(basin) else holder = ucauldrons[id-1] end
+    peripheral.call(holder, "pushFluid" ,utanks[id],9999,inkList[id])
+end
+
+function fromTank(id)
+    if id>4 then holder = utanks[id] else holder = ucauldrons[id] end
+    peripheral.call(utanks[id], "pushFluid" ,holder,9999,inkList[id])
+    peripheral.call(utanks[id], "pushFluid" ,uspout[id],9999,inkList[id])
+end
+
 parallel.waitForAll(
     function() while true do CIIS() IFC() sleep(0.1) end end,
-    function() while true do
-        for i=1,5 do mIAL(i) end
-        sleep(0.1)
-    end end)
+    function() while true do for i=1,5 do mIAL(i) end sleep(0.1) end end,
+
+    function() while true do for i=1,5 do fromCauldron(i) end sleep(0.1) end end,
+    function() while true do for i=1,5 do fromTank(i) end sleep(0.1) end end
+)
  
