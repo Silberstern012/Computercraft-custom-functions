@@ -73,11 +73,11 @@ function mIAL(setNum)
         local det = storage.getItemDetail(slot)
         if det and det.name == mixList[setNum] then
             storage.pushItems(ubasins[setNum],slot,64)
-            if setNum > 2 then
-                if det and det.name == "create:experience_nugget" then 
-                    storage.pushItems(peripheral.getName(basin),slot,64)
-                end
-            end
+            
+        elseif det and det.name == "create:experience_nugget" and setNum > 2 then
+            storage.pushItems(ubasins[setNum],slot,64)
+        elseif det and det.name == "irons_spellbooks:arcane_essence" then
+            storage.pushItems(ubasins[setNum],slot,64)            
         end
     end
 end
@@ -103,7 +103,7 @@ function fromCauldron(id)
 end
 
 function fromTank(id)
-    if id>4 then holder = utanks[id] else holder = ubasins[id] end
+    if id>4 then holder = utanks[id] else holder = ubasins[id+1] end
     peripheral.call(utanks[id], "pushFluid" ,holder,9999,inkList[id])
     peripheral.call(utanks[id], "pushFluid" ,uspouts[id],9999,inkList[id])
 end
