@@ -14,7 +14,7 @@ ubasins = {}
 
 for _,spout in ipairs(spouts) do table.insert(uspouts,peripheral.getName(spout)) end
 for _,tank in ipairs(tanks) do table.insert(utanks,peripheral.getName(tank)) end
-for _,cauldron in ipairs(basins) do table.insert(ubasins,peripheral.getName(basin)) end
+for _,basin in ipairs(basins) do table.insert(ubasins,peripheral.getName(basin)) end
 
 table.sort(uspouts,f.numsort)
 table.sort(utanks,f.numsort)
@@ -98,7 +98,7 @@ end
 
 
 function fromCauldron(id)
-    holder = ubasins[id-1]
+    holder = ubasins[id]
     peripheral.call(holder, "pushFluid" ,utanks[id],9999,inkList[id])
 end
 
