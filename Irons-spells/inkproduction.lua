@@ -73,7 +73,7 @@ function mIAL(setNum)
         local det = storage.getItemDetail(slot)
         if det and det.name == mixList[setNum] then
             storage.pushItems(ubasins[setNum],slot,64)
-            if setnum > 2 then
+            if setNum > 2 then
                 if det and det.name == "create:experience_nugget" then 
                     storage.pushItems(peripheral.getName(basin),slot,64)
                 end
