@@ -4,22 +4,21 @@ f = require("functions")
 
 spouts = {peripheral.find("create:spout")}
 tanks = {peripheral.find("createpropulsion:platinum_fluid_tank_block_entity")}
-cauldrons = {peripheral.find("irons_spellbooks:alchemist_cauldron")}
-basin = peripheral.find("create:basin")
+basins = {peripheral.find("create:basin")}
 storage = peripheral.find("sophisticatedstorage:controller")
 input = peripheral.find("minecraft:chest")
 
 uspouts = {}
 utanks = {}
-ucauldrons = {}
+ubasins = {}
 
 for _,spout in ipairs(spouts) do table.insert(uspouts,peripheral.getName(spout)) end
 for _,tank in ipairs(tanks) do table.insert(utanks,peripheral.getName(tank)) end
-for _,cauldron in ipairs(cauldrons) do table.insert(ucauldrons,peripheral.getName(cauldron)) end
+for _,cauldron in ipairs(basins) do table.insert(ubasins,peripheral.getName(basin)) end
 
 table.sort(uspouts,f.numsort)
 table.sort(utanks,f.numsort)
-table.sort(ucauldrons,f.numsort)
+table.sort(ubasins,f.numsort)
 
 req = {}
 
@@ -29,15 +28,12 @@ itemList = {
     "minecraft:copper_ingot",
     "minecraft:iron_ingot",
     "minecraft:gold_ingot",
-    "minecraft:amethyst_shard"
+    "minecraft:amethyst_shard",
+    "create:experience_nugget"
 }
 
-basinList = {    
+mixList = {
     "minecraft:ink_sac",
-    "irons_spellbooks:arcane_essence"
-}
-cauldronList = {
-    "",
     "minecraft:copper_ingot",
     "minecraft:iron_ingot",
     "minecraft:gold_ingot",
@@ -74,19 +70,18 @@ end
 
 function mIAL(setNum)
     for slot=1,storage.size() do
-        if setNum == 1 then
-            local det = storage.getItemDetail(slot)
-            if det and det.name == basinList[1] or det and det.name == basinList[2] then 
-                storage.pushItems(peripheral.getName(basin),slot,64)
-            end
-        else
-            local det = storage.getItemDetail(slot)
-            if det and det.name == cauldronList[setNum] then
-                storage.pushItems(ucauldrons[setNum-1],slot,64)
+        local det = storage.getItemDetail(slot)
+        if det and det.name == mixList[setNum] then
+            storage.pushItems(ubasins[setNum-1],slot,64)
+            if setnum > 2 then
+                if det and det.name == "create:experience_nugget" then 
+                    storage.pushItems(peripheral.getName(basin),slot,64)
+                end
             end
         end
     end
 end
+
 
 
 function IFC()
@@ -103,12 +98,12 @@ end
 
 
 function fromCauldron(id)
-    if id<2 then holder = peripheral.getName(basin) else holder = ucauldrons[id-1] end
+    holder = ubasins[id-1]
     peripheral.call(holder, "pushFluid" ,utanks[id],9999,inkList[id])
 end
 
 function fromTank(id)
-    if id>4 then holder = utanks[id] else holder = ucauldrons[id] end
+    if id>4 then holder = utanks[id] else holder = ubasins[id] end
     peripheral.call(utanks[id], "pushFluid" ,holder,9999,inkList[id])
     peripheral.call(utanks[id], "pushFluid" ,uspouts[id],9999,inkList[id])
 end
