@@ -111,6 +111,12 @@ end
 parallel.waitForAll(
     function() while true do CIIS() IFC() sleep(0.1) end end,
     function() while true do for i=1,5 do mIAL(i) end sleep(0.1) end end,
+    function() while true do mIAL(1) sleep(0.1) end end,
+    function() while true do mIAL(2) sleep(0.1) end end,
+    function() while true do mIAL(3) sleep(0.1) end end,
+    function() while true do mIAL(4) sleep(0.1) end end,
+    function() while true do mIAL(5) sleep(0.1) end end,
+
 
     function() while true do for i=1,5 do fromCauldron(i) end sleep(0.1) end end,
     function() while true do for i=1,5 do fromTank(i) end sleep(0.1) end end
