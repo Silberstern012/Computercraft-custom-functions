@@ -66,6 +66,9 @@ end
 
 local function blit(monitor, str, tc, bgc)
     strlen = #str
+    tc="0"
+    bcg="f"
+
     textColor = ""
     bgColor = ""
 
@@ -938,6 +941,44 @@ local function numericSort(a,b)
   return nA < nB
 end
 
+local function createMultilineText(overlay, opts)
+  local objects = {}
+  local lineHeight = (opts.lineHeight or 10) * (opts.scale or 1.0)
+  local startY = opts.y or 0
+  local i = 0
+
+  for line in (opts.text .. "\n"):gmatch("([^\r\n]*)\r?\n") do
+    local lineOpts = {}
+    for k, v in pairs(opts) do lineOpts[k] = v end
+    lineOpts.text = line
+    lineOpts.y = startY + (i * lineHeight)
+
+    table.insert(objects, overlay.createText(lineOpts))
+    i = i + 1
+  end
+
+  return {
+    lines = objects,
+    setText = function(newText)
+      local idx = 1
+      for line in (newText .. "\n"):gmatch("([^\r\n]*)\r?\n") do
+        if objects[idx] then
+          objects[idx].setText(line)
+        else
+          local lineOpts = {}
+          for k, v in pairs(opts) do lineOpts[k] = v end
+          lineOpts.text = line
+          lineOpts.y = startY + ((idx - 1) * lineHeight)
+          objects[idx] = overlay.createText(lineOpts)
+        end
+        idx = idx + 1
+      end
+      for j = idx, #objects do
+        objects[j].setText("")
+      end
+    end
+  }
+end
 
 
 
@@ -958,6 +999,7 @@ return {
     requestImage = requestImage,
     numberSpacing = numberSpacing,
     isInArea = isInArea,
+    createMultilineText=createMultilineText,
 
     numSort = numericSort
 
