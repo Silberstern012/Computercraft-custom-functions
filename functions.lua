@@ -980,6 +980,21 @@ local function createMultilineText(overlay, opts)
   }
 end
 
+--[[
+Usage
+
+local statusBox = createMultilineText(overlay, {
+  gui = true,
+  x = 10,
+  y = 10,
+  color = 0xFFFFFF,
+  scale = 1.0,
+  lineHeight = 10, -- Optional: spacing between lines (default 10)
+  text = "Line 1: Status OK\nLine 2: Energy 100%\nLine 3: Active"
+})
+
+]]
+
 
 
 
