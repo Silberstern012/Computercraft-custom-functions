@@ -945,12 +945,13 @@ local function createMultilineText(overlay, opts)
   local objects = {}
   local lineHeight = (opts.lineHeight or 10) * (opts.scale or 1.0)
   local startY = opts.y or 0
+  local rawContent = opts.content or ""
   local i = 0
 
-  for line in (opts.text .. "\n"):gmatch("([^\r\n]*)\r?\n") do
+  for line in (rawContent .. "\n"):gmatch("([^\r\n]*)\r?\n") do
     local lineOpts = {}
     for k, v in pairs(opts) do lineOpts[k] = v end
-    lineOpts.text = line
+    lineOpts.content = line
     lineOpts.y = startY + (i * lineHeight)
 
     table.insert(objects, overlay.createText(lineOpts))
@@ -959,39 +960,49 @@ local function createMultilineText(overlay, opts)
 
   return {
     lines = objects,
-    setText = function(newText)
+    setContent = function(newContent)
       local idx = 1
-      for line in (newText .. "\n"):gmatch("([^\r\n]*)\r?\n") do
+      for line in (newContent .. "\n"):gmatch("([^\r\n]*)\r?\n") do
         if objects[idx] then
-          objects[idx].setText(line)
+          objects[idx].setContent(line)
         else
           local lineOpts = {}
           for k, v in pairs(opts) do lineOpts[k] = v end
-          lineOpts.text = line
+          lineOpts.content = line
           lineOpts.y = startY + ((idx - 1) * lineHeight)
           objects[idx] = overlay.createText(lineOpts)
         end
         idx = idx + 1
       end
       for j = idx, #objects do
-        objects[j].setText("")
+        objects[j].setContent("")
       end
     end
   }
 end
 
+
 --[[
 Usage
+
+local overlay = smartglasses.modules["advancedperipherals:overlay"]
 
 local statusBox = createMultilineText(overlay, {
   gui = true,
   x = 10,
   y = 10,
   color = 0xFFFFFF,
+  shadow = true,
   scale = 1.0,
-  lineHeight = 10, -- Optional: spacing between lines (default 10)
-  text = "Line 1: Status OK\nLine 2: Energy 100%\nLine 3: Active"
+  lineHeight = 10,
+  content = "Line 1: Status OK\nLine 2: Energy 100%\nLine 3: Active"
 })
+
+sleep(3)
+
+
+statusBox.setContent("Line 1: Mining\nLine 2: Energy 84%\nLine 3: 420 blocks left")
+
 
 ]]
 
